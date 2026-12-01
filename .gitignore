@@ -22,3 +22,4 @@ spec/reports
 /test_app/config/mongoid.yml
 /spec/rails
 .ruby-version
+Gemfile.lock

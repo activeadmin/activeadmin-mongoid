@@ -25,5 +25,5 @@ Gem::Specification.new do |gem|
   gem.add_runtime_dependency 'jquery-rails'
   gem.add_runtime_dependency 'sass-rails', ['>= 3.1.4']
 
-  gem.add_development_dependency 'rspec-rails', '~> 3.6'
+  gem.add_development_dependency 'rspec-rails', '~> 6.1'
 end

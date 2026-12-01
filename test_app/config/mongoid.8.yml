@@ -1,0 +1,13 @@
+development:
+  clients:
+    default:
+      database: activeadmin_mongoid_development
+      hosts:
+        - <%= ENV.fetch('MONGODB_HOST', 'localhost:27017') %>
+
+test:
+  clients:
+    default:
+      database: activeadmin_mongoid_test
+      hosts:
+        - <%= ENV.fetch('MONGODB_HOST', 'localhost:27017') %>

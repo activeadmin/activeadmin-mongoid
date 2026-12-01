@@ -3,12 +3,11 @@ development:
     default:
       database: activeadmin_mongoid_development
       hosts:
-        - localhost:27017
+        - <%= ENV.fetch('MONGODB_HOST', 'localhost:27017') %>
 
 test:
   clients:
     default:
       database: activeadmin_mongoid_test
       hosts:
-        - localhost:27017
-#scope_overwrite_exception: true
+        - <%= ENV.fetch('MONGODB_HOST', 'localhost:27017') %>
