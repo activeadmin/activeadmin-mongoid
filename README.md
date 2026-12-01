@@ -7,6 +7,19 @@
 
 ActiveAdmin is holding off on pulling Mongoid support into the core ActiveAdmin application.  This repo was pulled into the ActiveAdmin org from previous work done by Elia Schito, and will be maintained by Grzegorz Jakubiak, Nic Boie, JD Guzman, Elia Schito and other ActiveAdmin and community members.
 
+### Requirements for version 2.0.0
+* Ruby 3.1 or greater (Ruby 3.4 and later need Rails 7.0).
+* Rails 6.1 or 7.0
+* Mongoid 7.x or 8.x
+* ActiveAdmin 2.x (tested on 2.14)
+* `ransack-mongoid` - declare it in your Gemfile from GitHub; it has no RubyGems release that supports ransack 2.x or 3.x, which ActiveAdmin 2 requires:
+
+  ```ruby
+  gem 'ransack-mongoid', github: 'riverock/ransack-mongoid', ref: 'f83ae55ea67fc0a0bca30158f3e04c49362f4464'
+  ```
+
+See [CHANGELOG.md](CHANGELOG.md) for the changes from 1.0.0.
+
 ### Requirements for version 1.0.0
 * Ruby 2.4.0 or greater.
 * Tested working on Rails 5.2.3
@@ -39,8 +52,8 @@ For more on Mongoid support in ActiveAdmin see [this issue](https://github.com/g
 Add the following gems to your application's Gemfile, and lock the version:
 
 ```ruby
-gem 'activeadmin-mongoid', '1.0.0'
-gem 'ransack-mongoid', github: 'activerecord-hackery/ransack-mongoid'
+gem 'activeadmin-mongoid', '~> 2.0'
+gem 'ransack-mongoid', github: 'riverock/ransack-mongoid', ref: 'f83ae55ea67fc0a0bca30158f3e04c49362f4464'
 ```
 
 You can safely remove the following lines, since are already activeadmin-mongoid dependencies:
