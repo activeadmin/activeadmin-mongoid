@@ -39,6 +39,7 @@ jobs:
       with:
         ruby-version: ${{ matrix.ruby }}
     # Not setup-ruby's bundler-cache: it locks the Gemfile without this job's RAILS_VERSION and
-    # MONGOID_VERSION, then refuses to install the matrix versions against that frozen lockfile.
-    - run: bundle install
+    # MONGOID_VERSION. setup-ruby still writes that default lockfile, and moving it to this job's
+    # versions can fail to resolve, so resolve from scratch.
+    - run: rm -f Gemfile.lock && bundle install
     - run: bundle exec rake
