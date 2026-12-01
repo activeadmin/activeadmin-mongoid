@@ -5,11 +5,10 @@ require 'active_admin/engine'
 # on Rails 7.
 ActiveAdmin::Engine.config.to_prepare do
   ActiveAdmin::ResourceController.class_eval do
+    # No params: ActiveAdmin assigns resource_params right after building, and passing them here
+    # too assigned relation attributes twice.
     def build_new_resource
-      scoped_collection.send(
-        method_for_build,
-        # *resource_params
-      )
+      scoped_collection.send(method_for_build)
     end
   end
 end
