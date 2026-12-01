@@ -17,6 +17,11 @@ module ActiveAdmin
       def sti_col?(c)
         false
       end
+
+      # ActiveAdmin 3 asks ActiveRecord associations for counter caches; Mongoid has none.
+      def counter_cache_col?(c)
+        false
+      end
     end
   end
 end
