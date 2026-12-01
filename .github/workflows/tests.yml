@@ -20,7 +20,8 @@ jobs:
             rails: '6.1'
           - ruby: '4.0'
             rails: '6.1'
-    runs-on: ubuntu-latest
+    # ubuntu-latest (26.04) can't compile native extensions against Ruby 3.2's headers.
+    runs-on: ubuntu-24.04
     name: Ruby ${{ matrix.ruby }}, Rails ${{ matrix.rails }}, Mongoid ${{ matrix.mongoid }}
     env:
       RAILS_VERSION: ${{ matrix.rails }}
