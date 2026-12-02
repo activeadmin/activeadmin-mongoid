@@ -1,7 +1,0 @@
-test:
-  clients:
-    default:
-      database: activeadmin_mongoid_test
-      hosts:
-        - db:27017
-#scope_overwrite_exception: true
