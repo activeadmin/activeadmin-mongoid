@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.1.0
+
+* Supports Mongoid 9 and Rails 8.1 (Rails 8.1 needs Mongoid 9). The `mongoid` dependency is now
+  >= 7.5, < 10.
+* Requires ransack-mongoid 1.1, which adds Mongoid 9 support.
+
 ## 3.0.0
 
 Supports ActiveAdmin 3 with Ransack 4, on Ruby 3.1+, Rails 7.0 to 8.0, and Mongoid 8 (or Mongoid 7.5
