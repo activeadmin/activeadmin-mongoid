@@ -17,8 +17,9 @@ Gem::Specification.new do |gem|
 
   gem.required_ruby_version = '>= 3.1'
 
-  gem.add_runtime_dependency 'mongoid',     '>= 7.0', '< 9'
+  gem.add_runtime_dependency 'mongoid',     '>= 7.5', '< 9'
   gem.add_runtime_dependency 'activeadmin', '~> 3.0'
+  gem.add_runtime_dependency 'ransack-mongoid', '~> 1.0' # Mongoid support for Ransack 4, which ActiveAdmin 3 requires
   gem.add_runtime_dependency 'csv' # the CSV builder; no longer a default gem from Ruby 3.4
   gem.add_runtime_dependency 'kaminari-mongoid'
   gem.add_runtime_dependency 'jquery-rails'
