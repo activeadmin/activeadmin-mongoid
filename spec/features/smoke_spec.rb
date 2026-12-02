@@ -311,8 +311,10 @@ describe 'browse the test app' do
       end
 
       it "builds csv" do
+        expect(Mongo::QueryCache).to receive(:uncached).and_call_original
         visit '/admin/admin_users.csv'
         expect(page.status_code).to eq(200) or eq(304)
+        expect(page.body).to include(email, other_email)
       end
     end
   end

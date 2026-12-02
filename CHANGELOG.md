@@ -16,7 +16,7 @@ versions.
 * Rails 7.0: the resource controller patch is applied in `to_prepare`, since Rails 7 doesn't autoload
   during initialization.
 * ActiveAdmin 2.14: CSV export no longer goes through `in_paginated_batches`, which needs
-  ActiveRecord.
+  ActiveRecord. Like it, the export skips the query cache.
 * Ruby 3: CSV options are passed as keyword arguments.
 * Select filters on `belongs_to` associations search the foreign key, and filters on other
   associations no longer raise.
