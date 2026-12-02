@@ -94,20 +94,20 @@ describe 'browse the test app' do
 
         describe 'date_range' do
           it 'searches by created_at range' do
-            fill_in 'q[created_at_gteq_datetime]', with: 1.day.ago.to_datetime.strftime("%Y-%m-%d")
-            fill_in 'q[created_at_lteq_datetime]', with: 2.days.from_now.to_datetime.strftime("%Y-%m-%d")
+            fill_in 'q[created_at_gteq]', with: 1.day.ago.to_datetime.strftime("%Y-%m-%d")
+            fill_in 'q[created_at_lteq]', with: 2.days.from_now.to_datetime.strftime("%Y-%m-%d")
             click_on 'Filter'
 
             within '#index_table_posts' do
               expect(page).to have_content('Quick Brown Fox')
             end
 
-            fill_in 'q[created_at_gteq_datetime]', with: 1.day.from_now.to_datetime.strftime("%Y-%m-%d")
+            fill_in 'q[created_at_gteq]', with: 1.day.from_now.to_datetime.strftime("%Y-%m-%d")
             click_on 'Filter'
             expect(page).to_not have_content('Quick Brown Fox')
 
-            fill_in 'q[created_at_gteq_datetime]', with: ''
-            fill_in 'q[created_at_lteq_datetime]', with: ''
+            fill_in 'q[created_at_gteq]', with: ''
+            fill_in 'q[created_at_lteq]', with: ''
             click_on 'Filter'
 
             expect(page).to have_content('Displaying 1 Post')
@@ -117,7 +117,7 @@ describe 'browse the test app' do
         describe 'numeric' do
           it 'searches by created_at range', js: false do
             within '.filter_numeric' do
-              find(:select).find('option[value=view_count_equals]').select_option
+              find(:select).find('option[value=view_count_eq]').select_option
             end
             fill_in 'View count', with: '5'
             click_on 'Filter'
@@ -131,7 +131,7 @@ describe 'browse the test app' do
             expect(page).to_not have_content('Quick Brown Fox')
 
             within '.filter_numeric' do
-              find(:select).find('option[value=view_count_less_than]').select_option
+              find(:select).find('option[value=view_count_lt]').select_option
             end
             click_on 'Filter'
 
@@ -140,7 +140,7 @@ describe 'browse the test app' do
             # end
 
             within '.filter_numeric' do
-              find(:select).find('option[value=view_count_greater_than]').select_option
+              find(:select).find('option[value=view_count_gt]').select_option
             end
             click_on 'Filter'
             expect(page).to_not have_content('Quick Brown Fox')
