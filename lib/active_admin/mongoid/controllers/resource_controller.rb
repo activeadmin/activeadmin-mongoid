@@ -1,14 +1,14 @@
 require 'active_admin/engine'
 
-ActiveAdmin::Engine.module_eval do
-  initializer 'active_admin.mongoid.resource_controller' do
-    class ActiveAdmin::ResourceController
-      def build_new_resource
-        scoped_collection.send(
-          method_for_build,
-          *resource_params
-        )
-      end
+# to_prepare, not an initializer: ResourceController inherits from InheritedResources::Base,
+# which lives in that gem's app/controllers and can't be autoloaded during initialization
+# on Rails 7.
+ActiveAdmin::Engine.config.to_prepare do
+  ActiveAdmin::ResourceController.class_eval do
+    # No params: ActiveAdmin assigns resource_params right after building, and passing them here
+    # too assigned relation attributes twice.
+    def build_new_resource
+      scoped_collection.send(method_for_build)
     end
   end
 end

@@ -2,7 +2,7 @@ require 'spec_helper'
 
 describe ActiveAdmin::Filters::FormBuilder do
   describe '#default_input_type' do
-    let(:instance) { described_class.new({}, {}, {}, {}) }
+    let(:instance) { described_class.new('q', {}, {}, {}) } # object_name must be a String on Rails 6.1+
     let(:column) { double(:column) }
     subject { instance.default_input_type(nil) }
 
