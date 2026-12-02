@@ -1,6 +1,9 @@
 require 'spec_helper'
 
 describe ActiveAdmin::Filters::ResourceExtension do
+  # Rails 8 draws routes lazily, and ActiveAdmin registers its resources while drawing them.
+  before(:all) { Rails.application.try(:reload_routes_unless_loaded) }
+
   def default_association_filters(klass)
     ActiveAdmin.application.namespace(:admin).resource_for(klass).send(:default_association_filters)
   end

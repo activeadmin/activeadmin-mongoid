@@ -1,7 +1,7 @@
 require 'active_admin/mongoid/version'
 require 'active_model'
 require 'mongoid'
-require 'ransack'
+require 'ransack-mongoid'
 require 'kaminari/mongoid'
 require 'active_admin'
 require 'devise'

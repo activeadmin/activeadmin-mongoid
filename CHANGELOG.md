@@ -1,5 +1,28 @@
 # Changelog
 
+## 3.0.0
+
+Supports ActiveAdmin 3 with Ransack 4, on Ruby 3.1+, Rails 7.0 to 8.0, and Mongoid 8 (or Mongoid 7.5
+on Rails 7.0). Use 2.x with ActiveAdmin 2.
+
+### Breaking changes
+
+* Requires ActiveAdmin 3.x, and Ransack 4 through
+  [ransack-mongoid](https://github.com/riverock/ransack-mongoid) 1.x, which is now a dependency.
+  Remove any `ransack-mongoid` line from your Gemfile.
+* Requires Mongoid 7.5 or later.
+* ActiveAdmin 3 itself drops the old MetaSearch filter names (`_equals`, `_greater_than`,
+  `_less_than`, `_contains`, ...; use `_eq`, `_gt`, `_lt`, `_cont`), and its date range filters
+  use `_gteq` / `_lteq`, so a date-time "to" date ends at the start of that day.
+
+### Fixes
+
+* `update_resource` saves the way ActiveAdmin 2 did. ActiveAdmin 3 wraps the save in an
+  ActiveRecord transaction and raises `ActiveRecord::Rollback`, which don't exist without
+  ActiveRecord.
+* Index columns no longer ask associations for counter caches, which Mongoid doesn't have.
+* The gem lists its files without git, so it also loads when vendored without a `.git` directory.
+
 ## 2.0.0
 
 Supports Ruby 3.1+, Rails 6.1 and 7.0, Mongoid 7 and 8, and ActiveAdmin 2.x. Use 1.0.0 for older

@@ -9,9 +9,7 @@ Gem::Specification.new do |gem|
   gem.summary       = %q{ActiveAdmin hacks to support Mongoid}
   gem.homepage      = 'https://github.com/activeadmin/activeadmin-mongoid'
 
-  gem.executables   = `git ls-files -- bin/*`.split("\n").map { |f| File.basename(f) }
-  gem.files         = `git ls-files`.split("\n")
-  gem.test_files    = `git ls-files -- {test,spec,features}/*`.split("\n")
+  gem.files         = Dir.glob('lib/**/*') + %w[LICENSE README.md CHANGELOG.md]
   gem.name          = 'activeadmin-mongoid'
   gem.require_paths = ['lib']
   gem.version       = ActiveAdmin::Mongoid::VERSION
@@ -19,8 +17,9 @@ Gem::Specification.new do |gem|
 
   gem.required_ruby_version = '>= 3.1'
 
-  gem.add_runtime_dependency 'mongoid',     '>= 7.0', '< 9'
-  gem.add_runtime_dependency 'activeadmin', '~> 2.0'
+  gem.add_runtime_dependency 'mongoid',     '>= 7.5', '< 9'
+  gem.add_runtime_dependency 'activeadmin', '~> 3.0'
+  gem.add_runtime_dependency 'ransack-mongoid', '~> 1.0' # Mongoid support for Ransack 4, which ActiveAdmin 3 requires
   gem.add_runtime_dependency 'csv' # the CSV builder; no longer a default gem from Ruby 3.4
   gem.add_runtime_dependency 'kaminari-mongoid'
   gem.add_runtime_dependency 'jquery-rails'

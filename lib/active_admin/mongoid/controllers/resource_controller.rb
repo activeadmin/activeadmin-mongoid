@@ -10,5 +10,15 @@ ActiveAdmin::Engine.config.to_prepare do
     def build_new_resource
       scoped_collection.send(method_for_build)
     end
+
+    # ActiveAdmin 3 wraps this in ActiveRecord::Base.transaction and raises
+    # ActiveRecord::Rollback, which don't exist without ActiveRecord. Same as ActiveAdmin 2.
+    def update_resource(object, attributes)
+      object = assign_attributes(object, attributes)
+
+      run_update_callbacks object do
+        save_resource(object)
+      end
+    end
   end
 end
