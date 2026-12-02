@@ -2,19 +2,15 @@ require 'active_admin/inputs/filters/select_input'
 
 class ActiveAdmin::Inputs::Filters::SelectInput
   # ActiveAdmin builds this from reflection.association_primary_key, which Mongoid associations
-  # don't have. belongs_to filters search the foreign key on the document itself; other
-  # associations search the related document's id, which ransack-mongoid resolves through the
-  # association.
+  # don't have. Filter on the key the document stores instead (belongs_to and
+  # has_and_belongs_to_many). has_many and has_one keep their keys in the related documents, so
+  # a filter on them can't match anything.
   def searchable_method_name
-    if searchable_has_many_through?
-      "#{reflection.through_reflection.name}_#{reflection.foreign_key}"
-    elsif reflection&.macro == :belongs_to
-      reflection.key
-    elsif reflection
-      "#{method}_id"
-    else
-      method
-    end
+    return method unless reflection
+    return reflection.key if reflection.key_stored_on_document?
+
+    raise ArgumentError, "Can't filter #{@object.klass} by #{method}: Mongoid #{reflection.macro} " \
+                         "associations aren't stored in the document. Remove `filter :#{method}`."
   end
 
   def input_name

@@ -18,8 +18,10 @@ versions.
 * ActiveAdmin 2.14: CSV export no longer goes through `in_paginated_batches`, which needs
   ActiveRecord. Like it, the export skips the query cache.
 * Ruby 3: CSV options are passed as keyword arguments.
-* Select filters on `belongs_to` associations search the foreign key, and filters on other
-  associations no longer raise.
+* Select filters search the key the document stores, so filters on `belongs_to` and
+  `has_and_belongs_to_many` associations work.
+* `has_many` and `has_one` associations are no longer default filters, since their keys are in the
+  related documents. Declaring one explicitly raises an error that says so.
 * The index page's "Displaying X - Y" counts the current page in the database instead of loading
   documents (and no longer counts the whole collection).
 * `primary_key` works for subclasses of a document.

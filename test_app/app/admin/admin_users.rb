@@ -8,7 +8,6 @@ ActiveAdmin.register AdminUser do
   end
 
   filter :email
-  filter :posts
 
   form do |f|
     f.inputs "Admin Details" do

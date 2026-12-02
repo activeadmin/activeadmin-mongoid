@@ -9,6 +9,7 @@ ActiveAdmin.register Post do
   filter :view_count, as: :numeric
   filter :admin_user, as: :select
   filter :other_user, as: :check_boxes
+  filter :editors, as: :select
 
   index do
     selectable_column

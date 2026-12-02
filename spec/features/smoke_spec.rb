@@ -180,6 +180,22 @@ describe 'browse the test app' do
         end
       end
 
+      describe 'select on a has_and_belongs_to_many association' do
+        it 'selects by editor' do
+          Post.first.update!(editors: [other_user])
+
+          select other_email, from: 'Editors'
+          click_on 'Filter'
+          within '#index_table_posts' do
+            expect(page).to have_content('Quick Brown Fox')
+          end
+
+          select email, from: 'Editors'
+          click_on 'Filter'
+          expect(page).to_not have_content('Quick Brown Fox')
+        end
+      end
+
       describe 'check_boxes' do
         it 'checks by other_user' do
           check email
